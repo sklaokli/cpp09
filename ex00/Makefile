@@ -1,35 +1,22 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/05/13 14:51:13 by sklaokli          #+#    #+#              #
-#    Updated: 2026/05/23 09:50:42 by sklaokli         ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
+NAME		:=	btc
 
-NAME        :=  btc
+SRC_DIR		:=	src
+OBJ_DIR		:=	bin
+INC_DIR		:=	include
 
-SRC_DIR     :=  src
-OBJ_DIR     :=  bin
-INC_DIR     :=  include
-
-FILES       :=  main.cpp \
+FILES		:=	main.cpp \
 				BitcoinExchange.cpp
 
-SRC         :=  $(addprefix $(SRC_DIR)/, $(FILES))
-OBJ         :=  $(addprefix $(OBJ_DIR)/, $(FILES:%.cpp=%.o))
-DEP         :=  $(OBJ:.o=.d)
+SRC			:=	$(addprefix $(SRC_DIR)/, $(FILES))
+OBJ			:=	$(addprefix $(OBJ_DIR)/, $(FILES:%.cpp=%.o))
+DEP			:=	$(OBJ:%.o=%.d)
 
-CXX         :=  c++
-WFLAGS      :=  -Wall -Wextra -Werror
-STDFLAGS    :=  -std=c++98 -pedantic
-DEPFLAGS    :=  -MMD -MP
-INCLUDE     :=  -I$(INC_DIR)
+CXX			:=	c++
 
-CXXFLAGS    :=  $(WFLAGS) $(STDFLAGS) $(DEPFLAGS) $(INCLUDE)
+CXXFLAGS	+=	-Wall -Wextra -Werror
+CXXFLAGS	+=	-std=c++98 -pedantic
+CXXFLAGS	+=	-MMD -MP
+CXXFLAGS	+=	-I$(INC_DIR)
 
 all: $(NAME)
 

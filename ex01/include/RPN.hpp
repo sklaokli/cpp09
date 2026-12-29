@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 04:16:02 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/05/23 09:45:18 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/05/25 05:37:28 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ public:
 		virtual const char* what() const throw();
 	};
 
-	static void calculate(const std::string& expession);
+	static void calculate(const std::string&);
 private:
 	RPN();
 	RPN(const RPN&);
